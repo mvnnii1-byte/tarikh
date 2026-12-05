@@ -1,0 +1,123 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تاريخ مصر · أسئلة تفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#07050f;--ink:#f2eeff;--muted:#a79dc4;--line:rgba(255,255,255,.10);
+--pur:#a855f7;--pur2:#7c3aed;--cy:#22d3ee;
+--ok:#34d399;--bad:#fb7185;
+--glass:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.028));
+--shadow:0 26px 70px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:"Cairo","Tajawal","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.85;
+background:
+radial-gradient(820px 520px at 88% -10%,rgba(124,58,237,.60) 0%,rgba(124,58,237,0) 62%),
+radial-gradient(700px 460px at 4% 4%,rgba(34,211,238,.28) 0%,rgba(34,211,238,0) 60%),
+radial-gradient(900px 700px at 50% 118%,rgba(168,85,247,.26) 0%,rgba(168,85,247,0) 66%),
+var(--bg);
+background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 90px}
+a{color:var(--cy);text-decoration:none}
+/* ---------- top bar ---------- */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;
+background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:11px 15px;backdrop-filter:blur(14px)}
+.hdr .name{font-weight:800;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e9e2ff}
+.hdr .back{color:var(--muted);font-weight:800;font-size:.86rem;white-space:nowrap}
+.hdr .back:hover{color:var(--cy)}
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:30px 6px 34px}
+.kicker{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.06em;color:#d8ccff;
+background:rgba(168,85,247,.16);border:1px solid rgba(168,85,247,.35);padding:7px 16px;border-radius:99px;margin-bottom:18px}
+.hero h1{font-size:clamp(1.75rem,5.4vw,2.85rem);line-height:1.3;margin:0 0 12px;font-weight:900;letter-spacing:-.01em}
+.hero h1 span{display:block}
+.grad{background:linear-gradient(92deg,#c084fc 0%,#a855f7 38%,#22d3ee 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);margin:0 auto;max-width:540px;font-size:.98rem}
+.unitlbl{font-size:.78rem;font-weight:800;color:var(--muted);margin:26px 6px 11px;letter-spacing:.05em}
+.list{display:grid;gap:11px}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--glass);
+border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink);font-weight:700;font-size:.98rem;
+backdrop-filter:blur(14px);transition:transform .15s,border-color .15s,background .15s}
+.list a:hover{transform:translateY(-2px);border-color:rgba(168,85,247,.55);background:rgba(168,85,247,.10)}
+.list a small{color:var(--muted);font-weight:800;font-size:.8rem;white-space:nowrap}
+/* ---------- quiz card ---------- */
+.card{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:24px 24px 22px;
+backdrop-filter:blur(22px);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07);animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.top .done{font-size:.85rem;font-weight:800;color:var(--muted)}
+.top .cnt{font-variant-numeric:tabular-nums;color:#e6ddff;font-weight:900;direction:ltr;unicode-bidi:isolate;margin-inline-start:6px}
+.top .pv{font:inherit;font-size:.82rem;font-weight:800;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:5px 12px;cursor:pointer}
+.top .pv:hover{color:#fff;border-color:rgba(168,85,247,.55)}
+.pbar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:24px}
+.pbar i{display:block;height:100%;width:0;min-width:6px;border-radius:99px;
+background:linear-gradient(90deg,#a855f7,#22d3ee);transition:width .4s cubic-bezier(.4,0,.2,1);box-shadow:0 0 14px rgba(168,85,247,.7)}
+.stem{font-size:clamp(1.12rem,2.7vw,1.42rem);font-weight:900;line-height:1.9;margin:0 0 22px;letter-spacing:-.005em}
+.stem .qn{color:var(--pur);margin-inline-end:8px;font-variant-numeric:tabular-nums}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:right;font:inherit;font-size:1rem;
+color:#efeaff;background:rgba(255,255,255,.055);border:1.4px solid rgba(255,255,255,.10);border-radius:15px;padding:14px 16px;
+cursor:pointer;transition:border-color .15s,background .15s,transform .12s,box-shadow .15s}
+.opt .bdg{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.10);
+color:#d5cbf0;font-weight:900;font-size:.92rem;transition:.15s}
+.opt .tx{flex:1;line-height:1.75}
+.opt .mk{flex:0 0 22px;font-size:1.05rem;opacity:0;transition:.15s;text-align:center;font-weight:900}
+.opt:hover:not(:disabled){border-color:rgba(168,85,247,.65);background:rgba(168,85,247,.13);transform:translateY(-1px);
+box-shadow:0 10px 26px rgba(124,58,237,.22)}
+.opt:hover:not(:disabled) .bdg{background:var(--pur);color:#fff}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:rgba(52,211,153,.75);background:rgba(52,211,153,.15);box-shadow:0 0 0 1px rgba(52,211,153,.35) inset}
+.opt.ok .bdg{background:var(--ok);color:#052e1f}
+.opt.ok .mk{opacity:1;color:var(--ok)}
+.opt.bad{border-color:rgba(251,113,133,.75);background:rgba(251,113,133,.15)}
+.opt.bad .bdg{background:var(--bad);color:#3b0510}
+.opt.bad .mk{opacity:1;color:var(--bad)}
+.opt.dim{opacity:.5}
+/* ---------- explanation ---------- */
+.expl{margin-top:20px;border:1px solid rgba(255,255,255,.11);border-radius:18px;
+background:rgba(12,8,26,.55);padding:16px 18px;display:none;backdrop-filter:blur(10px)}
+.expl.show{display:block;animation:up .22s ease}
+.expl .ttl{font-weight:900;margin-bottom:4px;display:flex;gap:8px;align-items:center;font-size:.98rem}
+.expl .ttl.ok{color:var(--ok)}
+.expl .ttl.bad{color:var(--bad)}
+.expl .ln{display:block;padding:10px 0;border-top:1px dashed rgba(255,255,255,.10);font-size:.94rem;line-height:1.85;color:#ded7f2}
+.expl .ln:first-of-type{border-top:0}
+.expl .ln .k{display:inline-block;margin-inline-end:8px;font-weight:900}
+.expl .ln.ok .k{color:var(--ok)}
+.expl .ln.bad .k{color:var(--bad)}
+.expl .ln.neu .k{color:var(--muted)}
+/* ---------- actions ---------- */
+.act{display:flex;gap:12px;margin-top:20px}
+.next{font:inherit;font-weight:900;font-size:.98rem;color:#fff;border:0;border-radius:15px;
+background:linear-gradient(135deg,#a855f7,#6d28d9);padding:13px 30px;cursor:pointer;
+box-shadow:0 14px 34px rgba(124,58,237,.42);transition:.15s;display:none}
+.next:hover{transform:translateY(-1px);box-shadow:0 18px 40px rgba(124,58,237,.55)}
+.next.show{display:inline-block}
+/* ---------- result ---------- */
+.res{text-align:center;padding:6px 4px 4px}
+.res .score{font-size:clamp(2.9rem,9.5vw,4.2rem);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;
+direction:ltr;unicode-bidi:isolate;
+background:linear-gradient(92deg,#c084fc,#a855f7 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.res .pct{font-size:1.1rem;font-weight:900;color:var(--muted);margin-top:4px}
+.stats{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin:24px 0 4px}
+.stat{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:15px;padding:11px 20px;min-width:116px}
+.stat b{display:block;font-size:1.24rem;font-variant-numeric:tabular-nums;color:#efe9ff}
+.stat span{font-size:.78rem;color:var(--muted);font-weight:800}
+.review{text-align:right;margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.review h3{font-size:1rem;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.ritem{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:15px;padding:13px 15px;margin-bottom:10px}
+.ritem .q{font-weight:700;font-size:.93rem;margin-bottom:7px;line-height:1.8;color:#e7e0fa}
+.ritem .a{font-size:.88rem;color:var(--ok);font-weight:800}
+.ritem .a span{color:var(--muted);font-weight:700}
+.empty{color:var(--muted);font-size:.94rem}
+@media(max-width:520px){
+.wrap{padding:18px 13px 70px}.card{padding:19px 16px 17px;border-radius:21px}
+.opt{padding:12px 13px;gap:11px;font-size:.95rem}.opt .bdg{flex:0 0 30px;height:30px;font-size:.85rem}
+.hdr{padding:10px 12px;border-radius:14px}
+.hero{padding:22px 4px 26px}
+}
+</style></head><body><div class="wrap" id="root"></div><div class="hero"><span class="kicker">تاريخ مصر · الصف الثاني الثانوي</span><h1><span>أسئلة تفاعلية</span><span class="grad">اختبر نفسك الآن</span></h1><p>الوحدة الثانية كاملة والدرس الأول من الوحدة الثالثة.</p></div><div class="list"><a href="a.html"><span>الموقع الأول: أسئلة التقييمات وكتاب المدرسة</span><small>←</small></a><a href="b.html"><span>الموقع الثاني: أسئلة إضافية على نمط التقييمات</span><small>←</small></a></div></div></body></html>
